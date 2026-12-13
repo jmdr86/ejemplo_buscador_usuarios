@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
-import Header from './header'
-
+import Header from './Header'
+import Resultados from './Resultados'
+import { mock1 } from './constants/users'
 
 function App() {
   const [busqueda, setBusqueda] = useState('')
+  const [resultado, setResultado] = useState(mock1.users)
 
   return (
     <>
@@ -27,6 +27,8 @@ function App() {
           Buscar
         </button>
       </div>
+
+      <Resultados resultado={resultado} />
     </>
   )
 }

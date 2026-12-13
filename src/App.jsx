@@ -1,12 +1,25 @@
 import { useState } from 'react'
-import './App.css'
 import Header from './Header'
 import Resultados from './Resultados'
+import config from './config/config'
 import { mock1 } from './constants/users'
+import './App.css'
 
 function App() {
   const [busqueda, setBusqueda] = useState('')
-  const [resultado, setResultado] = useState(mock1.users)
+  const [resultado, setResultado] = useState(null)
+
+  const callServer = async () => {
+    console.log("CLICK!")
+    if (config.use_server) {
+      const response = await fetch(config.server_url)
+      const data = await response.json()
+      console.log(data)
+      setResultado(data.users)
+    } else {
+      setResultado(mock1.users)
+    }
+  }
 
   return (
     <>
@@ -26,9 +39,13 @@ function App() {
         <button id="botonsearch">
           Buscar
         </button>
+
+        <button id="botonall" onClick={() => callServer()}>
+          Ver Todos
+        </button>
       </div>
 
-      <Resultados resultado={resultado} />
+      {resultado && <Resultados resultado={resultado} />}
     </>
   )
 }
